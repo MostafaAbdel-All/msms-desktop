@@ -56,9 +56,11 @@ CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'SUPERVISOR'
+    full_name TEXT,
+    role TEXT NOT NULL DEFAULT 'SUPERVISOR',
+    is_active INTEGER NOT NULL DEFAULT 1
 );
 
 -- Default Admin Account
-INSERT OR IGNORE INTO users (username, password, role)
-VALUES ('admin', 'admin123', 'ADMIN');
+INSERT OR IGNORE INTO users (username, password, full_name, role, is_active)
+VALUES ('admin', 'admin123', 'مدير النظام', 'ADMIN', 1);
