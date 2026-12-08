@@ -1,10 +1,10 @@
 # Masr Supply Management System (MSMS)
 
 ## Project Overview
-**MSMS** is a Java & JavaFX desktop application backed by a local **SQLite** database using the **DAO (Data Access Object)** architectural pattern. It is designed for labor supply and contracting companies to manage workforce distribution across manufacturing factories, track daily attendance, calculate payroll and advances, generate factory invoices, and monitor transportation profitability offline.
+**MSMS** is a Java 25 & JavaFX desktop application backed by a local **SQLite** database using the **DAO (Data Access Object)** architectural pattern. It is designed for labor supply and contracting companies to manage workforce distribution across manufacturing factories, track daily attendance, calculate payroll and advances, generate factory invoices, and monitor transportation profitability offline.
 
 ## Tech Stack & Architecture
-- **Language & GUI:** Java + JavaFX
+- **Language & GUI:** Java 25 + JavaFX (JDK 25 required to build and run)
 - **Database:** Local SQLite (`msms.db`) for offline reliability & easy backup
 - **Design Pattern:** DAO Pattern + Service Layer + MVC/FXML Controllers
 - **Security:** Role-Based Authentication (`ADMIN`, `ACCOUNTANT`, `SUPERVISOR`)

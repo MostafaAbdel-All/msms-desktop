@@ -1,53 +1,62 @@
-﻿package com.msms.service;
+package com.msms.service;
 
+import com.msms.dao.UserDAO;
 import com.msms.model.User;
 
+/**
+ * Authentication and session management service.
+ * Team 5 - Integration & QA
+ */
 public class AuthService {
 
-    private static User currentUser;
+    private static AuthService instance;
+    private final UserDAO userDAO;
+    private User currentUser;
 
-    public static boolean login(String username, String password) {
-        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+    private AuthService() {
+        this.userDAO = new UserDAO();
+        this.userDAO.ensureDefaultAdminExists();
+    }
+
+    public static synchronized AuthService getInstance() {
+        if (instance == null) {
+            instance = new AuthService();
+        }
+        return instance;
+    }
+
+    public boolean login(String username, String password) {
+        if (username == null || username.trim().isEmpty() || password == null || password.isEmpty()) {
             return false;
         }
 
-        // TODO: Replace this temporary check with UserDAO.findByUsernameAndPassword(username.trim(), password)
-        if ("admin".equals(username.trim()) && "admin123".equals(password)) {
-            currentUser = new User(1, "admin", password, "ADMIN");
+        User authenticatedUser = userDAO.authenticate(username.trim(), password);
+        if (authenticatedUser != null) {
+            this.currentUser = authenticatedUser;
             return true;
         }
-
         return false;
     }
 
-    public static void logout() {
-        currentUser = null;
+    public void logout() {
+        this.currentUser = null;
     }
 
-    public static User getCurrentUser() {
+    public User getCurrentUser() {
         return currentUser;
     }
 
-    public static boolean isLoggedIn() {
+    public boolean isLoggedIn() {
         return currentUser != null;
     }
 
-    public static boolean hasRole(String role) {
-        if (currentUser == null || currentUser.getRole() == null || role == null) {
+    public boolean hasRole(String requiredRole) {
+        if (currentUser == null || currentUser.getRole() == null || requiredRole == null) {
             return false;
         }
-        return currentUser.getRole().equalsIgnoreCase(role);
-    }
-
-    public static boolean isAdmin() {
-        return hasRole("ADMIN");
-    }
-
-    public static boolean isAccountant() {
-        return hasRole("ACCOUNTANT");
-    }
-
-    public static boolean isSupervisor() {
-        return hasRole("SUPERVISOR");
+        if ("ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+            return true;
+        }
+        return currentUser.getRole().equalsIgnoreCase(requiredRole.trim());
     }
 }
