@@ -39,12 +39,12 @@
     </dependencies>
 
     <build>
-       
+        <resources>
             <!-- تعريف مكان ملفات التصميم والصور كما هي في مشروعك -->
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
-       
+        </resources>
 
         <plugins>
             <plugin>
