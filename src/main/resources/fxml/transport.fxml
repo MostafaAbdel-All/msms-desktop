@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.msms.controller.TransportController"
+      nodeOrientation="RIGHT_TO_LEFT"
+      spacing="16"
+      styleClass="content-area"
+      VBox.vgrow="ALWAYS">
+
+    <!-- رأس الشاشة -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="خطوط النقل | Transport Routes" styleClass="page-title"/>
+            <Label text="إدارة خطوط السير والسائقين وتكلفة الرحلة وعدد الركاب وتكلفة الفرد" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="بحث باسم الخط أو السائق أو الهاتف..." prefWidth="260"/>
+        <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- نموذج إضافة / تعديل خط نقل -->
+    <VBox spacing="14" styleClass="card">
+        <Label fx:id="formTitleLabel" text="إضافة خط نقل جديد" styleClass="section-title"/>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+            </columnConstraints>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="اسم خط النقل *" styleClass="field-label-ar"/>
+                <TextField fx:id="routeNameField" promptText="مثال: خط المحلة - برج العرب"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="اسم السائق" styleClass="field-label-ar"/>
+                <TextField fx:id="driverNameField" promptText="مثال: كابتن سيد إبراهيم"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="رقم الهاتف / نقطة التجمع" styleClass="field-label-ar"/>
+                <TextField fx:id="phoneField" promptText="مثال: 01098765432"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="تكلفة الرحلة / اليومية (ج.م)" styleClass="field-label-ar"/>
+                <TextField fx:id="costField" promptText="مثال: 650"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="عدد الركاب *" styleClass="field-label-ar"/>
+                <TextField fx:id="passengerCountField" promptText="مثال: 14"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <Label text="تكلفة الفرد المحسوبة" styleClass="field-label-ar"/>
+                <Label fx:id="perPassengerCostLabel" text="0.00 ج.م / فرد" styleClass="dash-pill-teal"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnSave" text="حفظ الخط" onAction="#handleSave" styleClass="btn-primary"/>
+            <Button fx:id="btnUpdate" text="تحديث المحدد" onAction="#handleUpdate" styleClass="btn-secondary" disable="true"/>
+            <Button fx:id="btnDelete" text="حذف المحدد" onAction="#handleDelete" styleClass="btn-danger" disable="true"/>
+            <Button fx:id="btnClear" text="تفريغ الحقول" onAction="#handleClear" styleClass="btn-secondary"/>
+            <Label fx:id="statusMessageLabel" text="" styleClass="page-subtitle"/>
+        </HBox>
+    </VBox>
+
+    <!-- جدول خطوط النقل -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="قائمة خطوط النقل المسجلة" styleClass="section-title"/>
+
+        <TableView fx:id="routesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="#" prefWidth="60"/>
+                <TableColumn fx:id="colRouteName" text="اسم الخط" prefWidth="210"/>
+                <TableColumn fx:id="colDriverName" text="السائق" prefWidth="170"/>
+                <TableColumn fx:id="colPhone" text="الهاتف / التجمع" prefWidth="165"/>
+                <TableColumn fx:id="colCost" text="تكلفة الرحلة (ج.م)" prefWidth="145"/>
+                <TableColumn fx:id="colPassengers" text="عدد الركاب" prefWidth="115"/>
+                <TableColumn fx:id="colPerPassenger" text="تكلفة الفرد" prefWidth="135"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

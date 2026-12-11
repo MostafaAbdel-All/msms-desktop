@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msms.controller.PayrollController"
+            nodeOrientation="RIGHT_TO_LEFT"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            style="-fx-background-color: transparent; -fx-background: transparent;"
+            VBox.vgrow="ALWAYS">
+
+    <VBox spacing="16" styleClass="content-area">
+
+        <!-- رأس الشاشة -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label text="المرتبات والسُلف | Payroll &amp; Advances" styleClass="page-title"/>
+                <Label text="تسجيل السُلف وحساب المستحقات والورديات واعتماد وصرف المرتب وطباعة كشف القبض" styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+        </HBox>
+
+        <!-- نموذج تسجيل سلفة وحساب المرتب -->
+        <VBox spacing="14" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="إدارة السُلف وحساب المرتبات" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="صافي المستحق:" styleClass="field-label-ar"/>
+                <Label fx:id="netPayResultLabel" text="0 ج.م" styleClass="dash-pill-teal"/>
+            </HBox>
+
+            <GridPane hgap="14" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="العامل *" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="workerComboBox" maxWidth="Infinity" promptText="اختر العامل"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="قيمة السلفة (ج.م)" styleClass="field-label-ar"/>
+                    <TextField fx:id="advanceAmountField" promptText="مثال: 500"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="تاريخ السلفة / الاعتماد" styleClass="field-label-ar"/>
+                    <DatePicker fx:id="entryDatePicker" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="من تاريخ" styleClass="field-label-ar"/>
+                    <DatePicker fx:id="startDatePicker" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="إلى تاريخ" styleClass="field-label-ar"/>
+                    <DatePicker fx:id="endDatePicker" maxWidth="Infinity"/>
+                </VBox>
+            </GridPane>
+
+            <!-- ملخص المصانع والورديات والسلف للعامل -->
+            <VBox spacing="4" styleClass="sub-card">
+                <Label fx:id="workerDetailsSummaryLabel"
+                       text="اختر عاملاً لعرض المصانع التي نزلها والورديات والأيام والسُلف"
+                       wrapText="true"
+                       styleClass="page-subtitle"/>
+            </VBox>
+
+            <!-- صف الأزرار -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnSaveAdvance" text="حفظ سلفة" onAction="#handleSaveAdvance" styleClass="btn-primary"/>
+                <Button fx:id="btnCalculatePay" text="حساب المستحق" onAction="#handleCalculatePay" styleClass="btn-secondary"/>
+                <Button fx:id="btnSettlePay" text="اعتماد وصرف المرتب" onAction="#handleSettlePay" styleClass="btn-primary"/>
+                <Button fx:id="btnPrintPayslip" text="طباعة كشف القبض" onAction="#handlePrintPayslip" styleClass="btn-secondary"/>
+                <Button fx:id="btnDeleteEntry" text="حذف المحدد" onAction="#handleDeleteEntry" styleClass="btn-danger" disable="true"/>
+                <Button fx:id="btnClear" text="تفريغ الحقول" onAction="#handleClear" styleClass="btn-secondary"/>
+            </HBox>
+
+            <!-- سطر حالة ديناميكي كامل -->
+            <Label fx:id="statusMessageLabel" text="" wrapText="true" maxWidth="Infinity" styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- جدول سجل السُلف والمرتبات المصروفة -->
+        <VBox spacing="10" styleClass="card">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="سجل السُلف والمرتبات المصروفة" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="totalAdvancesBadgeLabel" text="إجمالي السُلف المفتوحة: 0 ج.م" styleClass="dash-pill-teal"/>
+            </HBox>
+
+            <TableView fx:id="payrollTable" minHeight="170" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colId" text="#" prefWidth="60"/>
+                    <TableColumn fx:id="colWorker" text="العامل" prefWidth="200"/>
+                    <TableColumn fx:id="colAdvanceAmount" text="القيمة / البيان" prefWidth="310"/>
+                    <TableColumn fx:id="colDate" text="التاريخ / الفترة" prefWidth="340"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

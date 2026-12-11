@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.msms.controller.LoginController"
+      nodeOrientation="LEFT_TO_RIGHT"
+      prefWidth="1280.0" prefHeight="800.0"
+      stylesheets="@../css/styles.css">
+
+    <!-- اللوحة الجانبية الداكنة للهوية البصرية -->
+    <VBox styleClass="login-left-panel" prefWidth="510.0" minWidth="440.0"
+          spacing="36.0" alignment="TOP_CENTER" HBox.hgrow="NEVER">
+
+        <Region prefHeight="24.0"/>
+
+        <!-- الشعار واسم النظام -->
+        <VBox spacing="6.0" alignment="CENTER">
+            <HBox spacing="12.0" alignment="CENTER">
+                <ImageView fitWidth="72.0" fitHeight="72.0" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/msms-logo.png"/>
+                    </image>
+                </ImageView>
+                <Label text="MSMS" styleClass="brand-hero-title"/>
+            </HBox>
+            <Label text="Masr Supply Management System" styleClass="brand-hero-en"/>
+            <Label text="نظام إدارة توريد العمالة والنقل" styleClass="brand-hero-ar"/>
+        </VBox>
+
+        <!-- المزايا الأساسية للنظام -->
+        <VBox spacing="22.0" maxWidth="380.0" alignment="CENTER_RIGHT">
+            <HBox spacing="14.0" alignment="CENTER_RIGHT">
+                <VBox spacing="2.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Label text="إدارة العمالة والمصانع" styleClass="feature-title-ar"/>
+                    <Label text="Workforce &amp; Factory Management" styleClass="feature-sub-en"/>
+                </VBox>
+                <Label text="👥" styleClass="feature-icon"/>
+            </HBox>
+
+            <HBox spacing="14.0" alignment="CENTER_RIGHT">
+                <VBox spacing="2.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Label text="تتبع خطوط النقل وحضور العمال" styleClass="feature-title-ar"/>
+                    <Label text="Transport &amp; Attendance Tracking" styleClass="feature-sub-en"/>
+                </VBox>
+                <Label text="🚚" styleClass="feature-icon"/>
+            </HBox>
+
+            <HBox spacing="14.0" alignment="CENTER_RIGHT">
+                <VBox spacing="2.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Label text="الفواتير والحسابات الذكية" styleClass="feature-title-ar"/>
+                    <Label text="Billing &amp; Smart Accounts" styleClass="feature-sub-en"/>
+                </VBox>
+                <Label text="📄" styleClass="feature-icon"/>
+            </HBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- تذييل اللوحة الجانبية -->
+        <VBox spacing="4.0" alignment="CENTER">
+            <Label text="Version 2.4.0  |  النسخة 2.4.0" styleClass="login-footer-text"/>
+            <Label text="© 2026 MasrTex / MSMS  جميع الحقوق محفوظة" styleClass="login-footer-text"/>
+        </VBox>
+    </VBox>
+
+    <!-- منطقة نموذج تسجيل الدخول -->
+    <VBox styleClass="login-right-panel" alignment="CENTER" HBox.hgrow="ALWAYS">
+        <VBox styleClass="login-card" prefWidth="520.0" maxWidth="540.0" spacing="14.0">
+
+            <!-- العنوان الرئيسي والترحيب -->
+            <VBox alignment="CENTER" spacing="3.0">
+                <Label text="تسجيل الدخول" styleClass="login-heading-ar"/>
+                <Label text="Login to MSMS" styleClass="login-heading-en"/>
+                <VBox alignment="CENTER" spacing="2.0">
+                    <padding>
+                        <Insets top="4.0"/>
+                    </padding>
+                    <Label text="مرحباً بك مجدداً! يرجى إدخال بياناتك للوصول إلى النظام"
+                           styleClass="login-welcome-ar"/>
+                    <Label text="Welcome back! Please enter your credentials to access the system"
+                           styleClass="login-welcome-en"/>
+                </VBox>
+            </VBox>
+
+            <!-- رسالة الخطأ -->
+            <Label fx:id="errorLabel" text="" styleClass="alert-error"
+                   visible="false" managed="false" wrapText="true"/>
+
+            <!-- اسم المستخدم -->
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Username or Email" styleClass="field-label-en"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="اسم المستخدم أو البريد الإلكتروني" styleClass="field-label-ar"/>
+                </HBox>
+
+                <StackPane alignment="CENTER_RIGHT">
+                    <TextField fx:id="usernameField" promptText="أدخل اسم المستخدم"
+                               alignment="CENTER_RIGHT"
+                               styleClass="login-input-with-icon"/>
+                    <HBox alignment="CENTER_LEFT" pickOnBounds="false" mouseTransparent="true">
+                        <padding>
+                            <Insets left="12.0"/>
+                        </padding>
+                        <Label text="👤" styleClass="input-leading-icon"/>
+                    </HBox>
+                </StackPane>
+            </VBox>
+
+            <!-- كلمة المرور -->
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Password" styleClass="field-label-en"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="كلمة المرور" styleClass="field-label-ar"/>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="login-password-box">
+                    <Label text="🔒" styleClass="input-leading-icon" mouseTransparent="true"/>
+                    <StackPane HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
+                        <PasswordField fx:id="passwordField" promptText="أدخل كلمة المرور"
+                                       alignment="CENTER_RIGHT" styleClass="login-inner-field"/>
+                        <TextField fx:id="passwordVisibleField" promptText="أدخل كلمة المرور"
+                                   alignment="CENTER_RIGHT" styleClass="login-inner-field"
+                                   visible="false" managed="false"/>
+                    </StackPane>
+                    <Button fx:id="togglePasswordButton" text="👁"
+                            styleClass="eye-toggle-btn"
+                            onAction="#handleTogglePassword" focusTraversable="false">
+                        <tooltip>
+                            <Tooltip text="إظهار / إخفاء كلمة المرور"/>
+                        </tooltip>
+                    </Button>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="6.0">
+                    <Hyperlink fx:id="forgotPasswordLink"
+                               text="Forgot Password?"
+                               styleClass="login-forgot-link"
+                               onAction="#handleForgotPassword"/>
+                    <Label text="/" styleClass="page-subtitle"/>
+                    <Hyperlink text="نسيت كلمة المرور؟"
+                               styleClass="login-forgot-link"
+                               onAction="#handleForgotPassword"/>
+                </HBox>
+            </VBox>
+
+            <!-- نوع الحساب -->
+            <VBox spacing="5.0">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Role" styleClass="field-label-en"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="نوع الحساب" styleClass="field-label-ar"/>
+                </HBox>
+
+                <StackPane alignment="CENTER_LEFT">
+                    <ComboBox fx:id="roleComboBox" maxWidth="Infinity" styleClass="login-role-combo"/>
+                    <HBox alignment="CENTER_LEFT" pickOnBounds="false" mouseTransparent="true">
+                        <padding>
+                            <Insets left="12.0"/>
+                        </padding>
+                        <Label text="📋" styleClass="input-leading-icon"/>
+                    </HBox>
+                </StackPane>
+            </VBox>
+
+            <!-- تذكرني -->
+            <VBox spacing="2.0" alignment="CENTER_RIGHT">
+                <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                    <Label text="تذكرني على هذا الجهاز" styleClass="remember-ar"/>
+                    <CheckBox fx:id="rememberMeCheckBox"/>
+                </HBox>
+                <Label text="Remember me on this device" styleClass="remember-en">
+                    <padding>
+                        <Insets right="26.0"/>
+                    </padding>
+                </Label>
+            </VBox>
+
+            <!-- زر الدخول -->
+            <Button fx:id="loginButton" text="⇥  تسجيل الدخول | Login"
+                    styleClass="login-cta-btn" maxWidth="Infinity"
+                    defaultButton="true" onAction="#handleLogin"/>
+
+            <!-- الدعم الفني -->
+            <HBox alignment="CENTER" spacing="8.0">
+                <padding>
+                    <Insets top="4.0"/>
+                </padding>
+                <Hyperlink fx:id="supportLink" text="support@msms.gov.eg"
+                           styleClass="support-link"
+                           onAction="#handleSupportClick"/>
+                <Label text="الدعم الفني والمساندة / Contact Support:" styleClass="support-label"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

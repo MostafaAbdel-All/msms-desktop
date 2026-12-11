@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.msms.controller.SecurityController"
+      nodeOrientation="RIGHT_TO_LEFT"
+      spacing="16"
+      styleClass="content-area"
+      VBox.vgrow="ALWAYS">
+
+    <!-- رأس الشاشة -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="إعدادات الأمان | Security &amp; Roles" styleClass="page-title"/>
+            <Label text="إدارة حسابات المستخدمين والصلاحيات (ADMIN / SUPERVISOR) وحالة الحسابات" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- نموذج إضافة / تعديل مستخدم -->
+    <VBox spacing="14" styleClass="card">
+        <Label fx:id="formTitleLabel" text="إضافة مستخدم جديد" styleClass="section-title"/>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+            </columnConstraints>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="اسم المستخدم *" styleClass="field-label-ar"/>
+                <TextField fx:id="usernameField" promptText="مثال: supervisor1"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="كلمة المرور *" styleClass="field-label-ar"/>
+                <PasswordField fx:id="passwordField" promptText="أدخل كلمة المرور"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="الاسم الكامل" styleClass="field-label-ar"/>
+                <TextField fx:id="fullNameField" promptText="مثال: مشرف وردية"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="الصلاحية / الدور *" styleClass="field-label-ar"/>
+                <ComboBox fx:id="roleComboBox" maxWidth="Infinity" promptText="اختر الصلاحية"/>
+            </VBox>
+
+            <VBox spacing="5" alignment="BOTTOM_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <CheckBox fx:id="activeCheckBox" text="الحساب نشط" selected="true"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnSave" text="حفظ المستخدم" onAction="#handleSave" styleClass="btn-primary"/>
+            <Button fx:id="btnUpdate" text="تحديث المحدد" onAction="#handleUpdate" styleClass="btn-secondary" disable="true"/>
+            <Button fx:id="btnDelete" text="حذف المحدد" onAction="#handleDelete" styleClass="btn-danger" disable="true"/>
+            <Button fx:id="btnClear" text="تفريغ الحقول" onAction="#handleClear" styleClass="btn-secondary"/>
+            <Label fx:id="statusMessageLabel" text="" styleClass="page-subtitle"/>
+        </HBox>
+    </VBox>
+
+    <!-- جدول المستخدمين -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="قائمة حسابات النظام" styleClass="section-title"/>
+
+        <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="#" prefWidth="60"/>
+                <TableColumn fx:id="colUsername" text="اسم المستخدم" prefWidth="180"/>
+                <TableColumn fx:id="colFullName" text="الاسم الكامل" prefWidth="210"/>
+                <TableColumn fx:id="colRole" text="الصلاحية" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="الحالة" prefWidth="130"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

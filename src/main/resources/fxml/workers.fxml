@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.msms.controller.WorkerController"
+      nodeOrientation="RIGHT_TO_LEFT"
+      spacing="16"
+      styleClass="content-area"
+      VBox.vgrow="ALWAYS">
+
+    <!-- رأس الشاشة -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="سجل العمال | Workers Directory" styleClass="page-title"/>
+            <Label text="إدارة بيانات العمال والرقم القومي والوظيفة واليومية" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="بحث بالاسم أو الرقم القومي أو الهاتف..." prefWidth="260"/>
+        <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- نموذج إضافة / تعديل عامل -->
+    <VBox spacing="14" styleClass="card">
+        <Label fx:id="formTitleLabel" text="إضافة عامل جديد" styleClass="section-title"/>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+            </columnConstraints>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="الاسم الكامل *" styleClass="field-label-ar"/>
+                <TextField fx:id="fullNameField" promptText="مثال: محمود حسن علي"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="الرقم القومي *" styleClass="field-label-ar"/>
+                <TextField fx:id="nationalIdField" promptText="14 رقم قومي"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="رقم الهاتف" styleClass="field-label-ar"/>
+                <TextField fx:id="phoneField" promptText="مثال: 01012345678"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="الوظيفة / التخصص" styleClass="field-label-ar"/>
+                <TextField fx:id="jobTitleField" promptText="مثال: عامل إنتاج / فني تشغيل"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="اليومية (ج.م)" styleClass="field-label-ar"/>
+                <TextField fx:id="dailyWageField" promptText="مثال: 220"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnSave" text="حفظ العامل" onAction="#handleSave" styleClass="btn-primary"/>
+            <Button fx:id="btnUpdate" text="تحديث المحدد" onAction="#handleUpdate" styleClass="btn-secondary" disable="true"/>
+            <Button fx:id="btnDelete" text="حذف المحدد" onAction="#handleDelete" styleClass="btn-danger" disable="true"/>
+            <Button fx:id="btnClear" text="تفريغ الحقول" onAction="#handleClear" styleClass="btn-secondary"/>
+            <Label fx:id="statusMessageLabel" text="" styleClass="page-subtitle"/>
+        </HBox>
+    </VBox>
+
+    <!-- جدول العمال -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="قائمة العمال المسجلين" styleClass="section-title"/>
+
+        <TableView fx:id="workersTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="#" prefWidth="60"/>
+                <TableColumn fx:id="colFullName" text="الاسم الكامل" prefWidth="210"/>
+                <TableColumn fx:id="colNationalId" text="الرقم القومي" prefWidth="170"/>
+                <TableColumn fx:id="colPhone" text="رقم الهاتف" prefWidth="140"/>
+                <TableColumn fx:id="colJobTitle" text="الوظيفة" prefWidth="180"/>
+                <TableColumn fx:id="colDailyWage" text="اليومية (ج.م)" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.msms.controller.AttendanceController"
+            nodeOrientation="RIGHT_TO_LEFT"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            style="-fx-background-color: transparent; -fx-background: transparent;"
+            VBox.vgrow="ALWAYS">
+
+    <VBox spacing="14" styleClass="content-area">
+
+        <!-- رأس الشاشة -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2">
+                <Label text="الحضور اليومي | Daily Attendance" styleClass="page-title"/>
+                <Label text="تسجيل حضور العمال بالمصانع والورديات وخطوط النقل فردياً أو جماعياً ومتابعة سجل اليوم" styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <DatePicker fx:id="filterDatePicker" prefWidth="170"/>
+            <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+        </HBox>
+
+        <!-- نموذج تسجيل / تعديل حضور -->
+        <VBox spacing="12" styleClass="card">
+            <Label fx:id="formTitleLabel" text="تسجيل حضور يومي" styleClass="section-title"/>
+
+            <GridPane hgap="14" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="العامل (للتسجيل الفردي)" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="workerComboBox" maxWidth="Infinity" promptText="اختر العامل"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="المصنع *" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="factoryComboBox" maxWidth="Infinity" promptText="اختر المصنع"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="تاريخ اليوم *" styleClass="field-label-ar"/>
+                    <DatePicker fx:id="workDatePicker" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="الوردية *" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="shiftComboBox" maxWidth="Infinity" promptText="اختر الوردية"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="حالة الحضور *" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="statusComboBox" maxWidth="Infinity" promptText="اختر الحالة"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Label text="ساعات العمل الإضافي (Overtime)" styleClass="field-label-ar"/>
+                    <TextField fx:id="overtimeField" promptText="مثال: 2"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label text="خط النقل (الذي ركب فيه)" styleClass="field-label-ar"/>
+                    <ComboBox fx:id="routeComboBox" maxWidth="Infinity" promptText="اختر خط النقل"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="2" alignment="BOTTOM_LEFT">
+                    <CheckBox fx:id="usedTransportCheckBox" text="ركب المواصلات (إلغاء التحديد يعني أن العامل ذهب على حسابه)" selected="true" styleClass="field-label-ar"/>
+                </VBox>
+            </GridPane>
+
+            <!-- تسجيل جماعي حسب المصنع والوردية -->
+            <VBox spacing="8" styleClass="sub-card">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="تسجيل جماعي للعمال" styleClass="field-label-ar"/>
+                    <TextField fx:id="bulkSearchField" promptText="بحث باسم العامل أو رقمه..." prefWidth="210"/>
+                    <ComboBox fx:id="bulkRouteFilterComboBox" prefWidth="180" promptText="كل الخطوط"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnSelectAllWorkers" text="تحديد الكل" onAction="#handleSelectAllWorkers" styleClass="btn-secondary"/>
+                    <Button fx:id="btnClearWorkerSelection" text="إلغاء التحديد" onAction="#handleClearWorkerSelection" styleClass="btn-secondary"/>
+                    <Button fx:id="btnSaveBulk" text="حفظ الجماعي" onAction="#handleSaveBulk" styleClass="btn-primary"/>
+                </HBox>
+                <ListView fx:id="bulkWorkersListView" prefHeight="105" minHeight="95" maxHeight="125"/>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnSave" text="تسجيل الحضور" onAction="#handleSave" styleClass="btn-primary"/>
+                <Button fx:id="btnUpdate" text="تحديث المحدد" onAction="#handleUpdate" styleClass="btn-secondary" disable="true"/>
+                <Button fx:id="btnDelete" text="حذف المحدد" onAction="#handleDelete" styleClass="btn-danger" disable="true"/>
+                <Button fx:id="btnClear" text="تفريغ الحقول" onAction="#handleClear" styleClass="btn-secondary"/>
+                <Label fx:id="statusMessageLabel" text="" styleClass="page-subtitle"/>
+            </HBox>
+        </VBox>
+
+        <!-- جدول سجل الحضور -->
+        <VBox spacing="10" styleClass="card">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="سجل الحضور اليومي" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="summaryBadgeLabel" text="الحاضرون: 0" styleClass="dash-pill-teal"/>
+            </HBox>
+
+            <TableView fx:id="attendanceTable" minHeight="240" prefHeight="280">
+                <columns>
+                    <TableColumn fx:id="colId" text="#" prefWidth="55"/>
+                    <TableColumn fx:id="colWorker" text="العامل" prefWidth="175"/>
+                    <TableColumn fx:id="colFactory" text="المصنع" prefWidth="165"/>
+                    <TableColumn fx:id="colShift" text="الوردية" prefWidth="145"/>
+                    <TableColumn fx:id="colDate" text="التاريخ" prefWidth="110"/>
+                    <TableColumn fx:id="colHours" text="ساعات العمل" prefWidth="100"/>
+                    <TableColumn fx:id="colOvertime" text="إضافي" prefWidth="80"/>
+                    <TableColumn fx:id="colRoute" text="خط النقل" prefWidth="150"/>
+                    <TableColumn fx:id="colTransport" text="المواصلات" prefWidth="110"/>
+                    <TableColumn fx:id="colStatus" text="الحالة" prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

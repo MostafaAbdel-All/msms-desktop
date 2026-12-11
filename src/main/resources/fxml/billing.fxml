@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.msms.controller.BillingController"
+      nodeOrientation="RIGHT_TO_LEFT"
+      spacing="16"
+      styleClass="content-area"
+      VBox.vgrow="ALWAYS">
+
+    <!-- رأس الشاشة -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="الفواتير والأرباح | Billing &amp; Invoices" styleClass="page-title"/>
+            <Label text="احتساب فواتير المصانع ومستحقات العمال وتكاليف النقل والسلف وصافي الربح" styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnRefresh" text="تحديث" onAction="#handleRefresh" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- فلاتر الفترة وحساب التقرير -->
+    <VBox spacing="14" styleClass="card">
+        <Label text="إعدادات فترة الفوترة وحساب الأرباح" styleClass="section-title"/>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+            </columnConstraints>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="من تاريخ *" styleClass="field-label-ar"/>
+                <DatePicker fx:id="startDatePicker" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="إلى تاريخ *" styleClass="field-label-ar"/>
+                <DatePicker fx:id="endDatePicker" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="تصفية حسب المصنع" styleClass="field-label-ar"/>
+                <ComboBox fx:id="factoryFilterComboBox" maxWidth="Infinity" promptText="كل المصانع"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnCalculate" text="احتساب الفواتير والأرباح" onAction="#handleCalculate" styleClass="btn-primary"/>
+            <Button fx:id="btnPrintInvoice" text="طباعة الفاتورة" onAction="#handlePrintInvoice" styleClass="btn-secondary"/>
+            <Label fx:id="statusMessageLabel" text="" styleClass="page-subtitle"/>
+        </HBox>
+    </VBox>
+
+    <!-- بطاقات ملخص الفترة -->
+    <GridPane hgap="14" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="33.33"/>
+            <ColumnConstraints percentWidth="33.33"/>
+            <ColumnConstraints percentWidth="33.33"/>
+        </columnConstraints>
+
+        <VBox spacing="8" styleClass="kpi-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="إجمالي فواتير المصانع" styleClass="kpi-label"/>
+            <Label fx:id="totalRevenueLabel" text="0 ج.م" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" styleClass="kpi-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="مستحقات العمال بالفترة" styleClass="kpi-label"/>
+            <Label fx:id="totalWagesLabel" text="0 ج.م" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" styleClass="kpi-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="تكلفة خطوط النقل" styleClass="kpi-label"/>
+            <Label fx:id="totalTransportCostLabel" text="0 ج.م" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" styleClass="kpi-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="إجمالي السلف بالفترة" styleClass="kpi-label"/>
+            <Label fx:id="totalAdvancesLabel" text="0 ج.م" styleClass="kpi-value"/>
+        </VBox>
+
+        <VBox spacing="8" styleClass="kpi-card" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="2">
+            <Label text="صافي الربح التقديري" styleClass="kpi-label"/>
+            <Label fx:id="netProfitLabel" text="0 ج.م" styleClass="kpi-value-teal"/>
+        </VBox>
+    </GridPane>
+
+    <!-- جدول تفاصيل الفواتير حسب المصنع -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="ملخص الفواتير حسب المصنع (العمال والورديات والأسماء)" styleClass="section-title"/>
+
+        <TableView fx:id="billingTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFactoryId" text="#" prefWidth="60"/>
+                <TableColumn fx:id="colFactoryName" text="المصنع" prefWidth="180"/>
+                <TableColumn fx:id="colWorkersCount" text="عدد العمال" prefWidth="105"/>
+                <TableColumn fx:id="colShiftsCount" text="الأيام / الورديات" prefWidth="130"/>
+                <TableColumn fx:id="colWorkerNames" text="أسماء العمال والورديات" prefWidth="280"/>
+                <TableColumn fx:id="colDailyRate" text="سعر اليومية" prefWidth="125"/>
+                <TableColumn fx:id="colTotalBilling" text="إجمالي الفاتورة" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
